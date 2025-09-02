@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenThumb - Premium Plants & Flowers Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d5a27;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-bar {
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            width: 250px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #667eea;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d5a27;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-info h3 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0.5rem 0;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        /* Category Buttons */
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .search-bar {
+                width: 180px;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Authentication Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 1rem;
+            color: #667eea;
+            cursor: pointer;
+        }
+
+        /* Cart Styles */
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-cart-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-cart h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 1.5rem;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-details h4 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .quantity-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity {
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .cart-total {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">🌱 GreenThumb</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('plants')">Plants</a></li>
+                <li><a href="#" onclick="showSection('flowers')">Flowers</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                <li><a href="#" onclick="showSection('cart')">Cart (<span id="cartCount">0</span>)</a></li>
+                <li><a href="#" onclick="showModal('login')">Login</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search plants & flowers...">
+                <button class="search-btn" onclick="searchProducts()">🔍</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <h2>Welcome to GreenThumb Plant Store</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem; color: #666;">
+                Your one-stop destination for premium plants and flowers. Transform your space with our beautiful collection of indoor plants, outdoor plants, and fresh flowers.
+            </p>
+            
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="category-btn" onclick="filterProducts('indoor')">Indoor Plants</button>
+                <button class="category-btn" onclick="filterProducts('outdoor')">Outdoor Plants</button>
+                <button class="category-btn" onclick="filterProducts('flowers')">Fresh Flowers</button>
+                <button class="category-btn" onclick="filterProducts('succulents')">Succulents</button>
+            </div>
+
+            <div class="product-grid" id="homeProducts">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </section>
+
+        <!-- Plants Section -->
+        <section id="plants" class="section">
+            <h2>Premium Plants Collection</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterPlants('all')">All Plants</button>
+                <button class="category-btn" onclick="filterPlants('indoor')">Indoor</button>
+                <button class="category-btn" onclick="filterPlants('outdoor')">Outdoor</button>
+                <button class="category-btn" onclick="filterPlants('succulents')">Succulents</button>
+            </div>
+            <div class="product-grid" id="plantsGrid">
+                <!-- Plants will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Flowers Section -->
+        <section id="flowers" class="section">
+            <h2>Fresh Flowers Collection</h2>
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterFlowers('all')">All Flowers</button>
+                <button class="category-btn" onclick="filterFlowers('bouquets')">Bouquets</button>
+                <button class="category-btn" onclick="filterFlowers('single')">Single Stems</button>
+                <button class="category-btn" onclick="filterFlowers('seasonal')">Seasonal</button>
+            </div>
+            <div class="product-grid" id="flowersGrid">
+                <!-- Flowers will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2>Contact Us</h2>
+            
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>123 Garden Street, Green Valley, CA 90210</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <span>✉️</span>
+                    <span>info@greenthumb.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>🕐</span>
+                    <span>Mon-Sun: 8:00 AM - 8:00 PM</span>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adress details">Adress details</label>
+                        <input type="text" id="adress details" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us how we can help you..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <h2>Shopping Cart</h2>
+            <div id="cartContent">
+                <div id="emptyCart" class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Start shopping to add items to your cart!</p>
+                    <button class="btn" onclick="showSection('home')">Continue Shopping</button>
+                </div>
+                <div id="cartItems" style="display: none;">
+                    <div id="cartItemsList"></div>
+                    <div class="cart-summary">
+                        <div class="cart-total">
+                            <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn" onclick="clearCart()">Clear Cart</button>
+                            <button class="btn" onclick="checkout()" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2 style="text-align: center; color: #2d5a27;">Login</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Login</button>
+                </form>
+                <p class="auth-toggle" onclick="toggleAuth()">Don't have an account? Sign up here</p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signupForm" style="display: none;">
+                <h2 style="text-align: center; color: #2d5a27;">Sign Up</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Sign Up</button>
+                </form>
+                <p class="auth-toggle" onclick="toggleAuth()">Already have an account? Login here</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const productsData = {
+            plants: [
+                {
+                    id: 1,
+                    name: "Monstera Deliciosa",
+                    price: 399,
+                    category: "indoor",
+                    description: "Beautiful split-leaf plant perfect for modern homes",
+                    emoji: "🌿"
+                },
+                {
+                    id: 2,
+                    name: "Snake Plant",
+                    price: 209,
+                    category: "indoor",
+                    description: "Low-maintenance air purifying plant",
+                    emoji: "🌱"
+                },
+                {
+                    id: 3,
+                    name: "Fiddle Leaf Fig",
+                    price: 65.99,
+                    category: "indoor",
+                    description: "Statement plant with large glossy leaves",
+                    emoji: "🌳"
+                },
+                {
+                    id: 4,
+                    name: "Peace Lily",
+                    price: 35.99,
+                    category: "indoor",
+                    description: "Elegant flowering houseplant",
+                    emoji: "🍀"
+                },
+                {
+                    id: 5,
+                    name: "Rubber Plant",
+                    price: 40.99,
+                    category: "indoor",
+                    description: "Classic houseplant with thick, glossy leaves",
+                    emoji: "🍃"
+                },
+                {
+                    id: 6,
+                    name: "Rose Bush",
+                    price: 29.99,
+                    category: "outdoor",
+                    description: "Beautiful blooming roses for your garden",
+                    emoji: "🌹"
+                },
+                {
+                    id: 7,
+                    name: "Lavender Plant",
+                    price: 22.99,
+                    category: "outdoor",
+                    description: "Fragrant purple flowers, perfect for aromatherapy",
+                    emoji: "🎍"
+                },
+                {
+                    id: 8,
+                    name: "Succulent Collection",
+                    price: 18.99,
+                    category: "succulents",
+                    description: "Assorted mini succulents in decorative pots",
+                    emoji: "🌵"
+                },
+                {
+                    id: 9,
+                    name: "palm seedling",
+                    price: 15.99,
+                    category: "succulents",
+                    description: "Lucky money tree succulent",
+                    emoji: "🌴"
+                },
+                {
+                    id: 10,
+                    name: "Aloe Vera",
+                    price: 20.99,
+                    category: "succulents",
+                    description: "Healing plant with medicinal properties",
+                    emoji: "🌾"
+                }
+            ],
+            flowers: [
+                {
+                    id: 11,
+                    name: "Red Rose Bouquet",
+                    price: 55.99,
+                    category: "bouquets",
+                    description: "Classic dozen red roses",
+                    emoji: "🌹"
+                },
+                {
+                    id: 12,
+                    name: "Mixed Spring Bouquet",
+                    price: 42.99,
+                    category: "bouquets",
+                    description: "Colorful seasonal flowers arrangement",
+                    emoji: "💐"
+                },
+                {
+                    id: 13,
+                    name: "White Lily Bouquet",
+                    price: 48.99,
+                    category: "bouquets",
+                    description: "Elegant white lilies for special occasions",
+                    emoji: "🤍"
+                },
+                {
+                    id: 14,
+                    name: "Single Sunflower",
+                    price: 8.99,
+                    category: "single",
+                    description: "Bright cheerful sunflower",
+                    emoji: "🌻"
+                },
+                {
+                    id: 15,
+                    name: "Single Pink Rose",
+                    price: 6.99,
+                    category: "single",
+                    description: "Perfect pink rose stem",
+                    emoji: "🌸"
+                },
+                {
+                    id: 16,
+                    name: "Tulip Bunch",
+                    price: 24.99,
+                    category: "seasonal",
+                    description: "Fresh spring tulips in various colors",
+                    emoji: "🌷"
+                },
+                {
+                    id: 17,
+                    name: "Orchid Plant",
+                    price: 38.99,
+                    category: "single",
+                    description: "Exotic flowering orchid plant",
+                    emoji: "🌺"
+                },
+                {
+                    id: 18,
+                    name: "Baby's Breath",
+                    price: 12.99,
+                    category: "single",
+                    description: "Delicate white flowers for arrangements",
+                    emoji: "🤍"
+                }
+            ]
+        };
+
+        // Current user state
+        let currentUser = null;
+
+        // Shopping cart array
+        let cart = [];
+
+        // Update cart count in navigation
+        function updateCartCount() {
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = cartCount;
+        }
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Load content based on section
+            if (sectionName === 'home') {
+                loadHomeProducts();
+            } else if (sectionName === 'plants') {
+                loadPlants();
+            } else if (sectionName === 'flowers') {
+                loadFlowers();
+            } else if (sectionName === 'cart') {
+                loadCart();
+            }
+        }
+
+        // Product Loading Functions
+        function loadHomeProducts() {
+            const container = document.getElementById('homeProducts');
+            const allProducts = [...productsData.plants, ...productsData.flowers];
+            const featuredProducts = allProducts.slice(0, 8); // Show first 8 products
+            
+            container.innerHTML = featuredProducts.map(product => createProductCard(product)).join('');
+        }
+
+        function loadPlants() {
+            const container = document.getElementById('plantsGrid');
+            container.innerHTML = productsData.plants.map(product => createProductCard(product)).join('');
+        }
+
+        function loadFlowers() {
+            const container = document.getElementById('flowersGrid');
+            container.innerHTML = productsData.flowers.map(product => createProductCard(product)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="product-card" data-category="${product.category}" data-name="${product.name.toLowerCase()}">
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-price">₹${product.price}</p>
+                        <p class="product-description">${product.description}</p>
+                        <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filter Functions
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('#homeProducts .product-card');
+            const buttons = document.querySelectorAll('#home .category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterPlants(category) {
+            const cards = document.querySelectorAll('#plantsGrid .product-card');
+            const buttons = document.querySelectorAll('#plants .category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterFlowers(category) {
+            const cards = document.querySelectorAll('#flowersGrid .product-card');
+            const buttons = document.querySelectorAll('#flowers .category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search Function
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const activeSection = document.querySelector('.section.active');
+            const cards = activeSection.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const productName = card.dataset.name;
+                if (productName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Shopping Cart Function
+        function addToCart(productId) {
+            if (!currentUser) {
+                alert('Please login to add items to your cart!');
+                showModal('login');
+                return;
+            }
+
+            // Find the product in both plants and flowers arrays
+            const allProducts = [...productsData.plants, ...productsData.flowers];
+            const product = allProducts.find(p => p.id === productId);
+
+            if (!product) return;
+
+            // Check if item already exists in cart
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            showAddToCartNotification(product.name);
+        }
+
+        function showAddToCartNotification(productName) {
+            // Create and show a temporary notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = `${productName} added to cart!`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Load cart section
+        function loadCart() {
+            const emptyCart = document.getElementById('emptyCart');
+            const cartItems = document.getElementById('cartItems');
+            const cartItemsList = document.getElementById('cartItemsList');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartItems.style.display = 'none';
+            } else {
+                emptyCart.style.display = 'none';
+                cartItems.style.display = 'block';
+                
+                cartItemsList.innerHTML = cart.map(item => createCartItemHTML(item)).join('');
+                updateCartTotal();
+            }
+        }
+
+        function createCartItemHTML(item) {
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-image">${item.emoji}</div>
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p class="cart-item-price">${item.price}</p>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <p><strong>Subtotal: ${(item.price * item.quantity).toFixed(2)}</strong></p>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                </div>
+            `;
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    loadCart();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            loadCart();
+            updateCartCount();
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                cart = [];
+                loadCart();
+                updateCartCount();
+            }
+        }
+
+        function updateCartTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = total.toFixed(2);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert(`Checkout successful! Total: ${total.toFixed(2)}\n\nThank you for your purchase! (This is a demo)`);
+            
+            // Clear cart after checkout
+            cart = [];
+            loadCart();
+            updateCartCount();
+        }
+
+        // Modal Functions
+        function showModal(type) {
+            document.getElementById('authModal').classList.add('active');
+            if (type === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('signupForm').style.display = 'none';
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('signupForm').style.display = 'block';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function toggleAuth() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+            }
+        }
+
+        // Form Submission Handlers
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Authentication Form Handlers
+        document.querySelector('#loginForm form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            currentUser = { email: email };
+            alert(`Welcome back, ${email}!`);
+            closeModal();
+        });
+
+        document.querySelector('#signupForm form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            currentUser = { email: email };
+            alert(`Account created successfully! Welcome, ${email}!`);
+            closeModal();
+        });
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('authModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHomeProducts();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
